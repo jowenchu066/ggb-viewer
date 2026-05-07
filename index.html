@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>GeoGebra 查看器</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: sans-serif; background: #f5f5f5; }
+  #header { background: #fff; padding: 12px 20px; border-bottom: 1px solid #e0e0e0; font-size: 15px; color: #333; }
+  #ggb { width: 100vw; height: calc(100vh - 45px); }
+</style>
+</head>
+<body>
+<div id="header">📐 GeoGebra 自动绘图查看器</div>
+<div id="ggb"></div>
+<script src="https://cdn.geogebra.org/apps/deployggb.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get('code') || '';
+
+const applet = new GGBApplet({
+  appName: "geometry",
+  width: window.innerWidth,
+  height: window.innerHeight - 45,
+  showToolBar: false,
+  showAlgebraInput: false,
+  showMenuBar: false,
+  enableLabelDrags: true,
+  language: "zh",
+  appletOnLoad: function() {
+    if (!code) return;
+    const lines = decodeURIComponent(code).split('\n').filter(l => l.trim());
+    lines.forEach(line => window.ggbApplet.evalCommand(line.trim()));
+    setTimeout(() => window.ggbApplet.setCoordSystem(-2, 10, -2, 8), 500);
+  }
+}, true);
+
+applet.inject('ggb');
+</script>
+</body>
+</html>
